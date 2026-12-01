@@ -74,7 +74,7 @@ export async function purchase(db: Database, playerId: string, input: PurchaseIn
   return db.transaction(async (tx): Promise<PurchaseResult> => {
     const res = await tx.execute(sql`
       WITH p AS (SELECT id FROM players WHERE id = ${playerId}::uuid FOR KEY SHARE),
-      ins AS (INSERT INTO purchase_commands (player_id, key, building) SELECT id, ${idempotencyKey}, ${input.building}::building_key FROM p ON CONFLICT (player_id, key) DO NOTHING RETURNING key)
+      ins AS (INSERT INTO purchase_commands (player_id, idempotency_key, building_key) SELECT id, ${idempotencyKey}, ${input.building}::building_key FROM p ON CONFLICT (player_id, idempotency_key) DO NOTHING RETURNING idempotency_key)
       SELECT EXISTS(SELECT 1 FROM p) AS "playerExists", EXISTS(SELECT 1 FROM ins) AS reserved
     `);
     const status = res.rows[0] as { playerExists: boolean; reserved: boolean } | undefined;
