@@ -16,10 +16,11 @@ import z3
 
 PASS = 0
 COUNTEREXAMPLE = 0
+FAILED = 0
 
 
 def check_invariant(name: str, solver: z3.Solver, vars_to_print: list[tuple[str, z3.ExprRef]], expect_sat: bool = False) -> None:
-    global PASS, COUNTEREXAMPLE
+    global PASS, COUNTEREXAMPLE, FAILED
     res = solver.check()
     if res == z3.unsat:
         status = "PROVED (UNSAT)"
@@ -34,7 +35,9 @@ def check_invariant(name: str, solver: z3.Solver, vars_to_print: list[tuple[str,
         else:
             COUNTEREXAMPLE += 1
             print(f"[FAIL / COUNTEREXAMPLE] {name}: SAT -> {details}")
+            FAILED += 1
     else:
+        FAILED += 1
         print(f"[UNKNOWN] {name}: {res}")
 
 
@@ -406,6 +409,9 @@ def main() -> int:
     )
 
     print(f"\nSummary: {PASS} invariants PROVED (UNSAT), {COUNTEREXAMPLE} concrete counterexamples/boundaries found (SAT).")
+    if FAILED:
+        print(f"{FAILED} invariant(s) did NOT hold as expected.")
+        return 1
     return 0
 
 
