@@ -6,6 +6,7 @@ import { performance } from "node:perf_hooks";
 
 const repoRoot = resolve(import.meta.dirname, "..");
 const baselineDir = resolve(repoRoot, ".bench-baseline");
+const baselineRef = "de9333d";
 
 type BenchResult = {
   name: string;
@@ -147,7 +148,7 @@ async function main() {
   rmSync(baselineDir, { recursive: true, force: true });
   mkdirSync(baselineDir, { recursive: true });
   try {
-    execSync(`git archive master src | tar -x -C "${baselineDir}"`, { cwd: repoRoot, stdio: "pipe" });
+    execSync(`git archive ${baselineRef} src | tar -x -C "${baselineDir}"`, { cwd: repoRoot, stdio: "pipe" });
 
     const baseCat = await import(`${baselineDir}/src/buildings/catalogue.ts`);
     const newPlayers = await import("../src/players.js");
@@ -315,7 +316,7 @@ async function main() {
       () => newPlayers.collect(mockCollectDb, player.id),
     ));
 
-    console.log("\n=== IdleForge Performance Benchmark (BEFORE = git master, AFTER = overhaul src/) ===\n");
+    console.log(`\n=== IdleForge Performance Benchmark (BEFORE = ${baselineRef}, AFTER = working tree src/) ===\n`);
     for (const r of results) {
       console.log(
         `${r.name.padEnd(55)} | before: ${r.beforeMs.toFixed(2).padStart(8)}ms (${Math.round(r.beforeOps).toLocaleString().padStart(10)} ops/s)`
