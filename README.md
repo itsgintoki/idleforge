@@ -4,7 +4,7 @@ A TypeScript API for an idle-game economy. Strict TypeScript, Express,
 PostgreSQL (Drizzle ORM), Redis + BullMQ, Zod validation, Argon2id passwords, and
 JWT access tokens.
 
-**Quick facts:** Node.js 22 · TypeScript (strict) · Express 5 · PostgreSQL 18.6 · Redis 8.10.1 · Drizzle · BullMQ · Vitest (72 tests) · Railway packaging
+**Quick facts:** Node.js 22 · TypeScript (strict) · Express 5 · PostgreSQL 18.6 · Redis 8.10.1 · Drizzle · BullMQ · Vitest (80 tests) · Railway packaging
 **Case study:** [IdleForge — portfolio](https://anki.site/work/idleforge.html)
 
 ## Contents
@@ -218,6 +218,7 @@ at zero when the lifetime-earnings migration is applied; prior earnings are not 
 npm run verify        # strict typecheck (src + tests) + production build
 npm test              # Vitest against real PostgreSQL + Redis
 npm run ledger:verify # append-only ledger check
+python3 verification/verify_invariants.py  # Z3 proofs (pip install -r verification/requirements.txt)
 ```
 
 `verify` is the fast typecheck/build gate. The retained suite creates one
@@ -230,6 +231,12 @@ ledger identity, shared rate-limit budgets across API instances, and the HTTP
 contract. CI runs it against PostgreSQL 18.6 and Redis 8.10.1 service containers.
 The harness needs `CREATEDB`; the local compose user and the CI service user are
 superusers.
+
+`verification/verify_invariants.py` models the economy rules as bounded
+transition systems in Z3: 13 invariants are proved `unsat`, and 5 documented
+counterexamples (leading-zero keys, UTC-hour spillover, batch-cursor reset,
+leaderboard limit) are reproduced as `sat`. CI runs the same script using
+`verification/requirements.txt` and fails if an expected proof stops holding.
 
 `skipLibCheck` skips checking dependency declaration files because the installed
 Drizzle release contains declaration errors for optional database adapters.
