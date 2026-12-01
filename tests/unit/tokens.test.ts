@@ -7,7 +7,7 @@ import {
   tokenAudience,
   tokenIssuer,
   verifyAccessToken,
-} from "../../src/auth/tokens.js";
+} from "../../src/auth.js";
 
 const secret = "x".repeat(64);
 const player = { id: randomUUID(), role: "player" as const };

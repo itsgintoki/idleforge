@@ -1,6 +1,6 @@
 import { eq, sql } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { collect } from "../../src/players/collect.js";
+import { collect } from "../../src/players.js";
 import { playerResources } from "../../src/db/schema.js";
 import { createTestDatabase, type TestDatabase } from "../harness/database.js";
 import { createPlayer, setLastCollectedAt } from "../harness/factories.js";

@@ -1,6 +1,6 @@
 import type { AddressInfo } from "node:net";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { startHealthServer } from "../../src/health-server.js";
+import { startHealthServer } from "../../src/infra.js";
 import { api } from "../harness/http.js";
 import { createTestStack, type TestStack } from "../harness/stack.js";
 

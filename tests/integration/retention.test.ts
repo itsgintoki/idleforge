@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { purchaseCommands, worldEvents } from "../../src/db/schema.js";
-import { runRetention } from "../../src/maintenance/retention.js";
+import { runRetention } from "../../src/maintenance.js";
 import { createTestDatabase, type TestDatabase } from "../harness/database.js";
 import { createPlayer } from "../harness/factories.js";
 

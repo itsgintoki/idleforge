@@ -1,14 +1,14 @@
 import { randomUUID } from "node:crypto";
 import { eq, inArray, sql } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createBonusQueue } from "../../src/world-events/queue.js";
-import { applyScheduledHour, drainOutbox, recordBonusIntent } from "../../src/world-events/outbox.js";
-import { createBonusWorker } from "../../src/world-events/worker.js";
+import { createBonusQueue } from "../../src/world-events.js";
+import { applyScheduledHour, drainOutbox, recordBonusIntent } from "../../src/world-events.js";
+import { createBonusWorker } from "../../src/world-events.js";
 import {
   applyGoldBonus,
   scheduledHourStart,
   scheduledOccurrenceId,
-} from "../../src/world-events/service.js";
+} from "../../src/world-events.js";
 import { eventOutbox, playerResources, players, worldEvents } from "../../src/db/schema.js";
 import { createTestDatabase, type TestDatabase } from "../harness/database.js";
 import { testRedisUrl } from "../harness/env.js";

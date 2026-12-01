@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { toLeaderboardScore } from "../../src/leaderboard/score.js";
+import { toLeaderboardScore } from "../../src/leaderboard.js";
 
 describe("leaderboard score encoding", () => {
   it("maps exact gold to a float64 ranking score", () => {

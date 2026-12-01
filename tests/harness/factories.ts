@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { sql } from "drizzle-orm";
-import type { Database } from "../../src/db/client.js";
+import type { Database } from "../../src/infra.js";
 import { playerResources, players, type PlayerRole } from "../../src/db/schema.js";
-import { issueAccessToken } from "../../src/auth/tokens.js";
-import { signup } from "../../src/auth/service.js";
+import { issueAccessToken } from "../../src/auth.js";
+import { signup } from "../../src/auth.js";
 import { testJwtSecret } from "./env.js";
 
 export type TestPlayer = {

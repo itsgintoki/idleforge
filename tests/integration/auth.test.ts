@@ -1,12 +1,12 @@
 import { randomUUID } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { signup } from "../../src/auth/service.js";
+import { signup } from "../../src/auth.js";
 import {
   issueRefreshToken,
   revokeRefreshToken,
   rotateRefreshToken,
-} from "../../src/auth/refresh.js";
+} from "../../src/auth.js";
 import { playerResources, players } from "../../src/db/schema.js";
 import { createTestDatabase, type TestDatabase } from "../harness/database.js";
 import { createPlayer } from "../harness/factories.js";

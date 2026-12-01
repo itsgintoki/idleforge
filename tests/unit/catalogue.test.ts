@@ -3,7 +3,7 @@ import {
   maximumBuildingLevel,
   priceForLevel,
   purchaseSchema,
-} from "../../src/buildings/catalogue.js";
+} from "../../src/players.js";
 
 describe("building catalogue", () => {
   it("prices levels proportionally to the base price", () => {

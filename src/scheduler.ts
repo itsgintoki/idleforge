@@ -1,6 +1,6 @@
 import { workerEnvSchema } from "./config.js";
-import { createBonusQueue, registerBonusSchedule } from "./world-events/queue.js";
-import { logEvent } from "./world-events/service.js";
+import { logEvent } from "./infra.js";
+import { createBonusQueue, registerBonusSchedule } from "./world-events.js";
 
 const config = workerEnvSchema.parse(process.env);
 const bonusQueue = createBonusQueue(config.REDIS_URL, config.QUEUE_PREFIX);

@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { issueAccessToken } from "../../src/auth/tokens.js";
+import { issueAccessToken } from "../../src/auth.js";
 import { eventOutbox } from "../../src/db/schema.js";
-import { reconcileLeaderboard } from "../../src/leaderboard/service.js";
+import { reconcileLeaderboard } from "../../src/leaderboard.js";
 import { testJwtSecret } from "../harness/env.js";
 import { createPlayer, setGold, setLastCollectedAt } from "../harness/factories.js";
 import { api } from "../harness/http.js";

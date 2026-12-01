@@ -6,7 +6,7 @@ import {
   scheduledHourStart,
   scheduledOccurrenceId,
   type BonusJobData,
-} from "../../src/world-events/service.js";
+} from "../../src/world-events.js";
 
 describe("world event occurrence ids", () => {
   it("lowercases manual UUIDs and prefixes them", () => {

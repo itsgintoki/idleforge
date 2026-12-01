@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { purchase } from "../../src/players/purchase.js";
+import { purchase } from "../../src/players.js";
 import { playerBuildings, playerResources } from "../../src/db/schema.js";
 import { createTestDatabase, type TestDatabase } from "../harness/database.js";
 import { createPlayer, setGold, setLastCollectedAt } from "../harness/factories.js";

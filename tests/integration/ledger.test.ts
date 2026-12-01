@@ -1,11 +1,11 @@
 import { randomUUID } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { applyGoldBonus } from "../../src/world-events/service.js";
-import { collect } from "../../src/players/collect.js";
-import { purchase } from "../../src/players/purchase.js";
+import { applyGoldBonus } from "../../src/world-events.js";
+import { collect } from "../../src/players.js";
+import { purchase } from "../../src/players.js";
 import { ledgerEntries } from "../../src/db/schema.js";
-import { verifyLedger } from "../../src/ledger/verify.js";
+import { verifyLedger } from "../../src/maintenance.js";
 import { createTestDatabase, type TestDatabase } from "../harness/database.js";
 import { createPlayer, setLastCollectedAt } from "../harness/factories.js";
 

@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createLeaderboardClient, type LeaderboardClient } from "../../src/leaderboard/client.js";
-import { reconcileLeaderboard, syncPlayerLeaderboard } from "../../src/leaderboard/service.js";
-import { readLeaderboard, writeLeaderboardScore } from "../../src/leaderboard/store.js";
+import { createLeaderboardClient, type LeaderboardClient } from "../../src/leaderboard.js";
+import { reconcileLeaderboard, syncPlayerLeaderboard } from "../../src/leaderboard.js";
+import { readLeaderboard, writeLeaderboardScore } from "../../src/leaderboard.js";
 import { playerResources, players } from "../../src/db/schema.js";
 import { createTestDatabase, type TestDatabase } from "../harness/database.js";
 import { testRedisUrl } from "../harness/env.js";
